@@ -1,0 +1,13 @@
+* SPICE3 file created from cmos_inv.ext - technology: scmos
+
+.option scale=1u
+
+M1000 OUT IN GND Gnd nfet w=80 l=20
++  ad=11200 pd=440 as=8000 ps=360
+M1001 OUT IN VDD VDD pfet w=160 l=20
++  ad=22400 pd=600 as=16000 ps=520
+C0 OUT VDD 169.20fF
+C1 VDD IN 103.60fF
+C2 GND Gnd 1804.80fF
+C3 OUT Gnd 874.20fF
+C4 IN Gnd 789.00fF
