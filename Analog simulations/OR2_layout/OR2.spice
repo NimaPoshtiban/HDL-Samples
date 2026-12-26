@@ -1,0 +1,19 @@
+* NGSPICE file created from OR2.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt OR2 A B Y VDD GND
+M1000 GND B NET_0001 Gnd nfet w=6u l=2u
++  ad=324p pd=144u as=144p ps=60u
+M1001 GND NET_0001 Y Gnd nfet w=6u l=2u
++  ad=0p pd=0u as=108p ps=48u
+M1002 NET_0001 B a_30_50# VDD pfet w=24u l=2u
++  ad=432p pd=84u as=576p ps=96u
+M1003 Y NET_0001 VDD VDD pfet w=12u l=2u
++  ad=216p pd=60u as=648p ps=144u
+M1004 NET_0001 A GND Gnd nfet w=6u l=2u
++  ad=0p pd=0u as=0p ps=0u
+M1005 a_30_50# A VDD VDD pfet w=24u l=2u
++  ad=0p pd=0u as=0p ps=0u
+.ends
+

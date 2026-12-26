@@ -1,0 +1,5 @@
+A,B,expected_Y,geometry_switch_Y
+0,0,0,0
+0,1,1,1
+1,0,1,1
+1,1,1,1

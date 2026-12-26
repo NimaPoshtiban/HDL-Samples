@@ -1,0 +1,30 @@
+timestamp 1798277007
+version 8.3
+tech scmos
+style lambda=1.0(scna20_orb)
+scale 1000 1 100
+resistclasses 26670 59550 23860 19690 27260 2000000 49 26 2505830
+port "GND" 5 5 4 5 4 m1
+port "Y" 3 5 190 5 190 m1
+port "B" 2 5 162 5 162 m1
+port "A" 1 5 148 5 148 m1
+port "VDD" 4 5 94 5 94 m1
+node "GND" 720 89864 5 4 m1 324 144 72 48 0 0 0 0 0 0 0 0 2092 560 0 0 0 0
+node "Y" 172 80022 5 190 m1 108 48 216 60 0 0 0 0 0 0 0 0 1656 576 984 340 0 0
+node "a_30_50#" 60 0 30 50 pdiff 0 0 576 96 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "NET_0001" 1457 88660 30 16 ndiff 144 60 432 84 244 232 0 0 0 0 0 0 1614 574 1200 424 0 0
+node "B" 1269 33736 5 162 m1 0 0 0 0 244 232 0 0 0 0 0 0 456 176 216 84 0 0
+node "A" 1268 24808 5 148 m1 0 0 0 0 244 232 0 0 0 0 0 0 300 124 132 56 0 0
+node "VDD" 9237 0 5 94 m1 72 48 648 144 0 0 0 0 0 0 0 0 2356 648 0 0 15180 592
+cap "VDD" "A" 10796
+cap "B" "NET_0001" 360
+cap "VDD" "NET_0001" 25244
+cap "Y" "NET_0001" 360
+cap "VDD" "B" 10796
+cap "VDD" "Y" 11592
+device mosfet nfet 152 16 153 17 2 6 "Gnd!" "NET_0001" 4 0 "Y" 6 0 "GND" 6 0
+device mosfet nfet 54 16 55 17 2 6 "Gnd!" "B" 4 0 "NET_0001" 6 0 "GND" 6 0
+device mosfet nfet 28 16 29 17 2 6 "Gnd!" "A" 4 0 "GND" 6 0 "NET_0001" 6 0
+device mosfet pfet 152 50 153 51 2 12 "VDD" "NET_0001" 4 0 "VDD" 12 0 "Y" 12 0
+device mosfet pfet 54 50 55 51 2 24 "VDD" "B" 4 0 "a_30_50#" 24 0 "NET_0001" 24 0
+device mosfet pfet 28 50 29 51 2 24 "VDD" "A" 4 0 "VDD" 24 0 "a_30_50#" 24 0

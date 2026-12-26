@@ -1,0 +1,215 @@
+{
+  "generator_version": "2.0",
+  "cell": "OR2",
+  "logic": "OR(2)",
+  "technology": "scmos",
+  "bounds_lambda": [
+    230,
+    198
+  ],
+  "ports": [
+    "A",
+    "B",
+    "Y",
+    "VDD",
+    "GND"
+  ],
+  "reference_sizes_lambda": {
+    "Wn": 6,
+    "Wp": 12,
+    "L": 2
+  },
+  "series_stack_width_scaling": true,
+  "layer_map": {
+    "nwell": "nwell",
+    "pdiff": "pdiffusion",
+    "ndiff": "ndiffusion",
+    "nsd": "nsubstratendiff",
+    "psd": "psubstratepdiff",
+    "poly": "polysilicon",
+    "m1": "metal1",
+    "m2": "metal2",
+    "pc": "pcontact",
+    "pdc": "pdcontact",
+    "ndc": "ndcontact",
+    "nsc": "nsubstratencontact",
+    "psc": "psubstratepcontact",
+    "via": "m2contact",
+    "nfet": "ntransistor",
+    "pfet": "ptransistor"
+  },
+  "stages": [
+    {
+      "index": 0,
+      "kind": "nor",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "output": "NET_0001",
+      "wn_lambda": 6,
+      "wp_lambda": 24,
+      "length_lambda": 2,
+      "x_range": [
+        0,
+        124
+      ]
+    },
+    {
+      "index": 1,
+      "kind": "inv",
+      "inputs": [
+        "NET_0001"
+      ],
+      "output": "Y",
+      "wn_lambda": 6,
+      "wp_lambda": 12,
+      "length_lambda": 2,
+      "x_range": [
+        124,
+        222
+      ]
+    }
+  ],
+  "device_count": 6,
+  "devices": [
+    {
+      "stage": 0,
+      "kind": "pmos",
+      "gate": "A",
+      "left": "VDD",
+      "right": "LOCAL_0_P_1",
+      "bulk": "VDD",
+      "W_lambda": 24,
+      "L_lambda": 2
+    },
+    {
+      "stage": 0,
+      "kind": "pmos",
+      "gate": "B",
+      "left": "LOCAL_0_P_1",
+      "right": "NET_0001",
+      "bulk": "VDD",
+      "W_lambda": 24,
+      "L_lambda": 2
+    },
+    {
+      "stage": 0,
+      "kind": "nmos",
+      "gate": "A",
+      "left": "GND",
+      "right": "NET_0001",
+      "bulk": "GND",
+      "W_lambda": 6,
+      "L_lambda": 2
+    },
+    {
+      "stage": 0,
+      "kind": "nmos",
+      "gate": "B",
+      "left": "NET_0001",
+      "right": "GND",
+      "bulk": "GND",
+      "W_lambda": 6,
+      "L_lambda": 2
+    },
+    {
+      "stage": 1,
+      "kind": "pmos",
+      "gate": "NET_0001",
+      "left": "VDD",
+      "right": "Y",
+      "bulk": "VDD",
+      "W_lambda": 12,
+      "L_lambda": 2
+    },
+    {
+      "stage": 1,
+      "kind": "nmos",
+      "gate": "NET_0001",
+      "left": "Y",
+      "right": "GND",
+      "bulk": "GND",
+      "W_lambda": 6,
+      "L_lambda": 2
+    }
+  ],
+  "rectangle_count": 68,
+  "geometry_check": "PASS (abstract Manhattan/contact connectivity only)",
+  "truth_check": {
+    "status": "PASS",
+    "vectors": 4,
+    "exhaustive": true
+  },
+  "native_mag": {
+    "status": "PASS (native ASCII syntax and exact geometry projection)",
+    "rectangles_by_section": {
+      "nwell": 1,
+      "pdiffusion": 17,
+      "ndiffusion": 20,
+      "nsubstratendiff": 8,
+      "psubstratepdiff": 8,
+      "polysilicon": 24,
+      "metal1": 103,
+      "metal2": 25,
+      "pcontact": 3,
+      "pdcontact": 4,
+      "ndcontact": 5,
+      "nsubstratencontact": 2,
+      "psubstratepcontact": 2,
+      "m2contact": 10,
+      "ntransistor": 3,
+      "ptransistor": 3
+    },
+    "native_mosfet_count": 6,
+    "ports": [
+      "A",
+      "B",
+      "Y",
+      "VDD",
+      "GND"
+    ]
+  },
+  "magic": {
+    "status": "verified by batch commands (not LVS)",
+    "technology": "scmos",
+    "rectangles_by_section": {
+      "checkpaint": 1,
+      "nwell": 1,
+      "pdiffusion": 17,
+      "ndiffusion": 20,
+      "nsubstratendiff": 8,
+      "psubstratepdiff": 8,
+      "polysilicon": 24,
+      "metal1": 103,
+      "metal2": 25,
+      "pcontact": 3,
+      "pdcontact": 4,
+      "ndcontact": 5,
+      "nsubstratencontact": 2,
+      "psubstratepcontact": 2,
+      "m2contact": 10,
+      "ntransistor": 3,
+      "ptransistor": 3
+    },
+    "drc_log_lines": [
+      "    count [total]          count error tiles in each cell under box",
+      "Total DRC errors found: 0",
+      "CMOS_DRC_TOTAL 0"
+    ],
+    "drc_error_count": 0,
+    "lvs_run": false,
+    "spice_check": {
+      "mosfet_line_count": 6,
+      "expected_count": 6,
+      "subcircuit_ports": [
+        "A",
+        "B",
+        "Y",
+        "VDD",
+        "GND"
+      ],
+      "warnings": []
+    }
+  }
+}
